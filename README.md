@@ -100,6 +100,6 @@ AI did not make final decisions. I am responsible for all code, logic, and valid
 6. Add login and role-based access for clerks and managers.
 
 
-## Demo:
+## Demo:  https://drive.google.com/file/d/1p9MDUXSIpD--yo7sJgq3tPAZO6kFBqq-/view?usp=sharing
 
 
