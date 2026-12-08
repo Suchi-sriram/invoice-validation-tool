@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>SmartDocs - Invoice Checker</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🏛️ SmartDocs - Invoice Checker</h1>
+  <p>Stop double payments. Human always decides.</p>
+</header>
+
+<main>
+  <!-- Upload -->
+  <div class="card">
+    <h2>1. Upload Invoice (PDF)</h2>
+    <input type="file" id="fileInput" accept=".pdf">
+    <button onclick="upload()">Check Invoice</button>
+    <p id="loading" style="display:none">Checking... ⏳</p>
+  </div>
+
+  <!-- Result -->
+  <div class="card" id="resultCard" style="display:none">
+    <h2>2. Result <span id="badge"></span></h2>
+    <table>
+      <tr><td><b>Vendor</b></td><td id="rVendor"></td></tr>
+      <tr><td><b>Invoice No</b></td><td id="rInvNo"></td></tr>
+      <tr><td><b>Invoice Date</b></td><td id="rDate"></td></tr>
+      <tr><td><b>Due Date</b></td><td id="rDue"></td></tr>
+      <tr><td><b>Subtotal</b></td><td id="rSub"></td></tr>
+      <tr><td><b>Tax / VAT</b></td><td id="rTax"></td></tr>
+      <tr><td><b>Total</b></td><td id="rTotal"></td></tr>
+      <tr><td><b>File</b></td><td id="rFile"></td></tr>
+    </table>
+
+    <h3>Line Items</h3>
+    <table id="itemsTable">
+      <tr><th>Description</th><th>Qty</th><th>Unit Price</th><th>Line Total</th></tr>
+    </table>
+
+    <p id="rReason" style="color:red; font-weight:bold"></p>
+
+    <div style="margin-top:15px">
+      <button class="green" onclick="decide('approve')">✅ Approve</button>
+      <button class="orange" onclick="decide('review')">⚠️ Send for Review</button>
+    </div>
+    <p id="decideMsg"></p>
+  </div>
+
+  <!-- History -->
+  <div class="card">
+    <h2>3. History from MySQL</h2>
+    <button onclick="loadHistory()">Refresh History</button>
+    <table id="historyTable">
+      <tr><th>ID</th><th>Vendor</th><th>Inv No</th><th>Total</th><th>Status</th></tr>
+    </table>
+  </div>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
